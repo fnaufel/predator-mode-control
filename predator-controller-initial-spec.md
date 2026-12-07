@@ -548,13 +548,15 @@ These references informed our design; they are not dependencies or proof of beha
 | New kernel warnings after profile experiments | Requested check but result not supplied; do not mark as passed. |
 | NVIDIA boot warning | `Unpatched return thunk in use`, call trace `nv_vasprintf` in `nvidia_modeset`; driver continued initializing. Known similar reports; actual security/performance implications unresolved. Do not disable mitigations or change driver to silence it. |
 | Other pre-existing kernel warnings | ACPI missing I2C5, WMI WMBF/WQ00, I2C HID reset, Intel i915 refclk, SOF HDMI topology, NVMe NGUID fallback. Check actual peripheral behavior separately. |
+| Ethernet runtime power warnings | An earlier [shared-chat inventory analysis](https://chatgpt.com/share/6b15f845-114c-83e9-a20a-695c270b9a32) reported `r8169` D3hot/D3cold-to-D0 failures and firmware/reset timeouts. The underlying journal was not included in this hand-off, and any suspend/resume connection remains unverified. Capture the current baseline on the Predator before attributing later warnings to the controller; do not change Ethernet power settings for this project. |
+| Bluetooth warnings | The same shared-chat analysis reported `hci0` opcode failure `-112` and a `bluetoothd` UUID-removal failure. The underlying log and effect on Bluetooth operation are not yet verified here. Record the current baseline separately from controller-induced warnings. |
 | Runtime GPU suspension | Confirmed D3cold and VRAM off, also after profile tests and while reading Acer sensors. GUI implementation must revalidate. |
 | Hardware sensor physical placement | CPU/GPU mapping from kernel and local readings; exact external sensor location unknown. |
 | System suspend/resume | Not validated; distinct from GPU runtime suspend. |
 | CPU/GPU sustained load and CUDA | Not yet validated on Linux, despite successful NVIDIA driver setup and configured limits. |
 | Manual fan, RGB, battery limit | Not exposed/validated via current native interfaces; out of scope for MVP. |
 | Peripheral validation | Display 240 Hz, external monitors, brightness, sound/mic/HDMI, Bluetooth, webcam, Ethernet and special keys not fully validated. |
-| Architecture decisions | Cycle order, GUI toolkit, IPC/authorization, exact boot/restart policy, installer and license require refinement. |
+| Architecture decisions | The owner chose a root-owned Unix socket restricted to a `predator` group; the physical button cycles Quiet → Balanced → Performance → Turbo → Quiet, with Eco by explicit selection; service start preserves a readable valid profile and initializes unreadable state to Balanced, while post-resume unreadable state waits for explicit recovery. GUI toolkit, installer and license still require refinement. |
 
 ## 14. Suggested incremental issue breakdown for Codex
 
